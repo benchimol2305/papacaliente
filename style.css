@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #a1c4fd 0%, #c2e9fb 100%);
+    overflow: hidden;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+}
+
+/* Naturaleza viva */
+.field {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: #7cfc00;
+    z-index: -1;
+    box-shadow: 0 -50px 100px #98fb98;
+}
+
+.sunflower {
+    position: absolute;
+    bottom: 0;
+    width: 8px;
+    height: var(--h);
+    background: #228b22;
+    animation: sway 3s ease-in-out infinite alternate;
+    animation-delay: var(--d);
+    transform-origin: bottom;
+}
+
+.sunflower::before { /* Cabeza del girasol */
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, #4b2c20 30%, #ffd700 31%);
+    border-radius: 50%;
+    border: 3px dashed #ffa500;
+}
+
+@keyframes sway {
+    from { transform: rotate(-3deg) skewX(-2deg); }
+    to { transform: rotate(3deg) skewX(2deg); }
+}
+
+/* Tarjeta principal */
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    transition: 0.5s;
+    z-index: 10;
+}
+
+.btn-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#si {
+    background: #ff6b6b;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.no-btn {
+    background: #dcdde1;
+    color: #7f8c8d;
+}
+
+/* --- Estilo Detallado de Bubu y Dudu --- */
+.kiss-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    height: 150px;
+}
+
+.bear {
+    width: 100px;
+    height: 90px;
+    background: white;
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Orejas */
+.bear::before, .bear::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: inherit;
+    border-radius: 50%;
+    top: -8px;
+    z-index: -1;
+}
+.bear::before { left: 10px; }
+.bear::after { right: 10px; }
+
+/* Ojos */
+.bear .eyes {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.bear .eyes::before, .bear .eyes::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+}
+
+/* Rubor */
+.bear .blush {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.bear .blush::before, .bear .blush::after {
+    content: '';
+    width: 15px;
+    height: 8px;
+    background: #ffc0cb;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.bubu { background: #ffffff; animation: moveBubu 1.5s infinite alternate; }
+.dudu { background: #a52a2a; /* marrón */ animation: moveDudu 1.5s infinite alternate; }
+
+/* Animación de Beso */
+@keyframes moveBubu {
+    from { transform: translateX(0); }
+    to { transform: translateX(20px); }
+}
+
+@keyframes moveDudu {
+    from { transform: translateX(0) scaleX(-1); }
+    to { transform: translateX(-20px) scaleX(-1); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.final-text { color: #e84393; font-size: 32px; }
